@@ -1,0 +1,92 @@
+:root {
+    --primary: #83a4d4;
+    --secondary: #b6fbff;
+    --text: #2c3e50;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #83a4d4, #b6fbff);
+    font-family: 'Inter', sans-serif;
+    overflow: hidden;
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 40px;
+    border-radius: 30px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 350px;
+    z-index: 10;
+}
+
+/* Breathing Animation */
+.circle-outer {
+    width: 100px;
+    height: 100px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    margin: 20px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.circle-inner {
+    width: 40px;
+    height: 40px;
+    background: white;
+    border-radius: 50%;
+    animation: breathe 8s infinite ease-in-out;
+}
+
+@keyframes breathe {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(2.2); }
+}
+
+.glow-button {
+    background: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    color: var(--text);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.glow-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255,255,255,0.4);
+}
+
+#message-display {
+    margin-top: 20px;
+    font-style: italic;
+    min-height: 40px;
+}
+
+.burn-zone {
+    margin-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    padding-top: 20px;
+}
+
+#bad-thought {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 5px;
+    padding: 8px;
+    color: white;
+}
+
+#bad-thought::placeholder { color: rgba(255,255,255,0.7); }
